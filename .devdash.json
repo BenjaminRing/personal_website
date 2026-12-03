@@ -1,0 +1,48 @@
+{
+  "$schema": "devdash/1",
+  "name": "Personal website",
+  "summary": "Single-page static site for benjaminring.de (index.html with a Three.js canvas), deployed by GitHub Pages from main. No build step; the local preview is optional.",
+  "kind": "static-site",
+  "icon": "globe",
+  "color": "#5b4bd6",
+  "stack": ["HTML", "CSS", "JavaScript", "Three.js", "GitHub Pages"],
+  "docs": ["README.md"],
+  "links": [
+    { "title": "Open live site", "url": "https://benjaminring.de", "primary": true },
+    { "title": "Open local preview", "url": "http://127.0.0.1:{{port}}" },
+    { "title": "GitHub", "url": "https://github.com/BenjaminRing/personal_website" }
+  ],
+
+  "params": [
+    { "id": "port", "label": "Preview port", "type": "int", "default": 8000, "min": 1024, "max": 65535,
+      "hint": "Port for the local preview server (127.0.0.1 only)" }
+  ],
+
+  "run": {
+    "via": "launchd",
+    "defaultTitle": "Local preview",
+    "command": "/usr/bin/python3 -m http.server {{port}} --bind 127.0.0.1",
+    "cwd": ".",
+    "restartOnCrash": false
+  },
+
+  "detect": {
+    "ports": [8000],
+    "cmdline": ["http.server"]
+  },
+  "ports": [8000],
+
+  "health": [
+    { "label": "Live site", "http": "https://benjaminring.de", "expect": 200 }
+  ],
+
+  "status": [
+    { "id": "uncommitted", "label": "Uncommitted files", "command": "git status --porcelain | wc -l | tr -d ' '" },
+    { "id": "unpushed", "label": "Commits not deployed", "command": "git rev-list --count origin/main..main 2>/dev/null || echo '?'" }
+  ],
+
+  "actions": [
+    { "id": "deploy", "title": "Deploy (git push)", "run": "git push origin main", "group": "Deploy", "icon": "paperplane",
+      "confirm": "Pushes main to GitHub. GitHub Pages publishes it to benjaminring.de within a minute or two." }
+  ]
+}
