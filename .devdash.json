@@ -4,6 +4,7 @@
   "summary": "Single-page static site for benjaminring.de (index.html with a Three.js canvas), deployed by GitHub Pages from main. No build step; the local preview is optional.",
   "kind": "static-site",
   "icon": "globe",
+  "logo": null,
   "color": "#5b4bd6",
   "stack": ["HTML", "CSS", "JavaScript", "Three.js", "GitHub Pages"],
   "docs": ["README.md"],
